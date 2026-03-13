@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="د. زكريا أبو كبيره — خبير الطب الشرعي الرقمي وأمان المستندات">
+<title>د. زكريا أبو كبيره | Digital Forensics Expert</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   DESIGN SYSTEM
+═══════════════════════════════════════════ */
+:root {
+  --navy:        #080F1E;
+  --navy-2:      #0D1A30;
+  --navy-3:      #122040;
+  --blue-deep:   #1A3A6B;
+  --blue:        #2563A8;
+  --blue-light:  #4A90D9;
+  --gold:        #C9960C;
+  --gold-light:  #E0A800;
+  --gold-pale:   #F5E6A3;
+  --gold-glow:   rgba(201,150,12,0.15);
+  --white:       #FFFFFF;
+  --off-white:   #F0EDE8;
+  --gray-200:    #E8ECF2;
+  --gray-400:    #8899BB;
+  --gray-600:    #4A5A7A;
+  --text:        #E8ECF2;
+  --text-muted:  #8899BB;
+  --card-bg:     rgba(255,255,255,0.04);
+  --card-border: rgba(201,150,12,0.2);
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Cairo', 'Tajawal', sans-serif;
+  direction: rtl;
+  text-align: right;
+  background: var(--navy);
+  color: var(--text);
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--navy-2); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+/* ── SELECTION ── */
+::selection { background: var(--gold); color: var(--navy); }
+
+/* ═══════════════════════════════════════════
+   ANIMATED BACKGROUND
+═══════════════════════════════════════════ */
+.bg-grid {
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(201,150,12,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,150,12,0.04) 1px, transparent 1px);
+  background-size: 50px 50px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bg-orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+  animation: orb-drift 20s ease-in-out infinite alternate;
+}
+
+.bg-orb-1 {
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(37,99,168,0.12) 0%, transparent 70%);
+  top: -200px; right: -200px;
+}
+
+.bg-orb-2 {
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(201,150,12,0.08) 0%, transparent 70%);
+  bottom: 10%; left: -100px;
+  animation-delay: -10s;
+}
+
+@keyframes orb-drift {
+  0%   { transform: translate(0,0) scale(1); }
+  100% { transform: translate(40px, 30px) scale(1.1); }
+}
+
+/* ═══════════════════════════════════════════
+   NAVIGATION
+═══════════════════════════════════════════ */
+nav {
+  position: fixed;
+  top: 0; right: 0; left: 0;
+  z-index: 100;
+  padding: 16px 48px;
+  background: rgba(8,15,30,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(201,150,12,0.15);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.3s ease;
+}
+
+nav.scrolled {
+  padding: 10px 48px;
+  background: rgba(8,15,30,0.97);
+}
+
+.nav-logo {
+  font-family: 'Amiri', serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--gold-light);
+  letter-spacing: 1px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+  direction: ltr;
+}
+
+.nav-links a {
+  color: var(--gray-400);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition: color 0.2s;
+  position: relative;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -3px; right: 0;
+  width: 0; height: 1px;
+  background: var(--gold);
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover { color: var(--gold-light); }
+.nav-links a:hover::after { width: 100%; }
+
+/* ═══════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════ */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+  padding: 100px 48px 60px;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(37,99,168,0.08) 0%, transparent 70%);
+}
+
+.hero-content {
+  max-width: 900px;
+  width: 100%;
+  text-align: center;
+  position: relative;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(201,150,12,0.1);
+  border: 1px solid rgba(201,150,12,0.3);
+  border-radius: 100px;
+  padding: 6px 18px;
+  font-size: 12px;
+  color: var(--gold-light);
+  margin-bottom: 28px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  opacity: 0;
+  animation: fade-up 0.8s ease 0.2s forwards;
+}
+
+.hero-badge .dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(0.8); }
+}
+
+.hero-name {
+  font-family: 'Amiri', serif;
+  font-size: clamp(48px, 8vw, 80px);
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.1;
+  margin-bottom: 16px;
+  opacity: 0;
+  animation: fade-up 0.8s ease 0.4s forwards;
+}
+
+.hero-name span {
+  background: linear-gradient(135deg, var(--gold-light), var(--gold-pale), var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-title {
+  font-size: clamp(14px, 2vw, 18px);
+  color: var(--blue-light);
+  font-weight: 600;
+  margin-bottom: 10px;
+  letter-spacing: 0.5px;
+  opacity: 0;
+  animation: fade-up 0.8s ease 0.6s forwards;
+}
+
+.hero-subtitle {
+  font-size: 14px;
+  color: var(--text-muted);
+  font-weight: 400;
+  margin-bottom: 36px;
+  opacity: 0;
+  animation: fade-up 0.8s ease 0.7s forwards;
+}
+
+/* STATS ROW */
+.hero-stats {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  margin-bottom: 44px;
+  opacity: 0;
+  animation: fade-up 0.8s ease 0.9s forwards;
+}
+
+.stat-item {
+  padding: 16px 36px;
+  border-left: 1px solid rgba(201,150,12,0.2);
+  text-align: center;
+}
+
+.stat-item:last-child { border-right: 1px solid rgba(201,150,12,0.2); }
+
+.stat-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--gold-light);
+  line-height: 1;
+  margin-bottom: 4px;
+  display: block;
+}
+
+.stat-lbl {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* CTA BUTTONS */
+.hero-cta {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fade-up 0.8s ease 1.1s forwards;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 12px 28px;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(201,150,12,0.4);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--gold-light);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 12px 28px;
+  border-radius: 6px;
+  text-decoration: none;
+  border: 1px solid rgba(201,150,12,0.4);
+  transition: all 0.3s ease;
+  letter-spacing: 0.5px;
+}
+
+.btn-outline:hover {
+  background: rgba(201,150,12,0.1);
+  border-color: var(--gold);
+  transform: translateY(-2px);
+}
+
+/* SCROLL INDICATOR */
+.scroll-ind {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  animation: fade-in 1s ease 2s forwards;
+}
+
+.scroll-ind span {
+  font-size: 10px;
+  color: var(--text-muted);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.scroll-mouse {
+  width: 22px; height: 36px;
+  border: 2px solid rgba(201,150,12,0.4);
+  border-radius: 11px;
+  position: relative;
+}
+
+.scroll-wheel {
+  width: 3px; height: 8px;
+  background: var(--gold);
+  border-radius: 2px;
+  position: absolute;
+  top: 6px; left: 50%;
+  transform: translateX(-50%);
+  animation: scroll-anim 2s ease-in-out infinite;
+}
+
+@keyframes scroll-anim {
+  0%   { opacity: 1; top: 6px; }
+  100% { opacity: 0; top: 20px; }
+}
+
+/* ═══════════════════════════════════════════
+   SECTIONS COMMON
+═══════════════════════════════════════════ */
+section {
+  padding: 90px 48px;
+  position: relative;
+  z-index: 1;
+}
+
+section:nth-child(even) {
+  background: rgba(255,255,255,0.015);
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.section-tag {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--gold);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.6s ease;
+}
+
+.section-tag.visible { opacity: 1; transform: translateY(0); }
+
+.section-title {
+  font-family: 'Amiri', serif;
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 14px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.6s ease 0.1s;
+}
+
+.section-title.visible { opacity: 1; transform: translateY(0); }
+
+.section-line {
+  width: 60px; height: 2px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  margin: 0 auto;
+  opacity: 0;
+  transition: all 0.6s ease 0.2s;
+}
+
+.section-line.visible { opacity: 1; }
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* ═══════════════════════════════════════════
+   ABOUT / SUMMARY
+═══════════════════════════════════════════ */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.about-text {
+  font-size: 15px;
+  color: var(--text-muted);
+  line-height: 1.9;
+  font-family: 'Tajawal', sans-serif;
+  opacity: 0;
+  transform: translateX(30px);
+  transition: all 0.7s ease;
+}
+
+.about-text.visible { opacity: 1; transform: translateX(0); }
+.about-text strong { color: var(--gold-light); font-weight: 700; }
+
+.about-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.mini-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  padding: 18px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.5s ease;
+}
+
+.mini-card.visible { opacity: 1; transform: translateY(0); }
+
+.mini-card:hover {
+  border-color: rgba(201,150,12,0.5);
+  background: rgba(255,255,255,0.06);
+  transform: translateY(-3px);
+}
+
+.mini-card .icon {
+  font-size: 22px;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.mini-card .label {
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+  display: block;
+  margin-bottom: 2px;
+}
+
+.mini-card .value {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--white);
+}
+
+/* ═══════════════════════════════════════════
+   EXPERTISE / COMPETENCIES
+═══════════════════════════════════════════ */
+.expertise-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.expertise-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 28px 24px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.6s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.expertise-card::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0; left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.expertise-card:hover::before { opacity: 1; }
+.expertise-card.visible { opacity: 1; transform: translateY(0); }
+
+.expertise-card:hover {
+  border-color: rgba(201,150,12,0.4);
+  background: rgba(255,255,255,0.06);
+  transform: translateY(-5px);
+}
+
+.exp-icon {
+  font-size: 32px;
+  margin-bottom: 14px;
+  display: block;
+}
+
+.exp-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+.exp-desc {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.7;
+  font-family: 'Tajawal', sans-serif;
+}
+
+/* ═══════════════════════════════════════════
+   PROJECTS
+═══════════════════════════════════════════ */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.project-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.6s ease;
+}
+
+.project-card.visible { opacity: 1; transform: translateY(0); }
+
+.project-card:hover {
+  border-color: rgba(201,150,12,0.5);
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4), 0 0 0 1px rgba(201,150,12,0.2);
+}
+
+.proj-top {
+  background: linear-gradient(135deg, var(--navy-3), var(--blue-deep));
+  padding: 20px;
+  border-bottom: 1px solid rgba(201,150,12,0.15);
+}
+
+.proj-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  color: var(--gold);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  display: block;
+  direction: ltr;
+}
+
+.proj-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--white);
+  direction: ltr;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.proj-bottom { padding: 18px 20px; }
+
+.proj-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.7;
+  font-family: 'Tajawal', sans-serif;
+  margin-bottom: 14px;
+}
+
+.proj-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  direction: ltr;
+}
+
+.ptag {
+  font-size: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: 600;
+  background: rgba(201,150,12,0.1);
+  color: var(--gold-light);
+  border: 1px solid rgba(201,150,12,0.2);
+}
+
+/* ═══════════════════════════════════════════
+   TIMELINE / EXPERIENCE
+═══════════════════════════════════════════ */
+.timeline {
+  position: relative;
+  padding-right: 32px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  right: 0; top: 8px; bottom: 8px;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--gold), rgba(201,150,12,0.1));
+}
+
+.timeline-item {
+  position: relative;
+  padding-right: 40px;
+  margin-bottom: 40px;
+  opacity: 0;
+  transform: translateX(20px);
+  transition: all 0.6s ease;
+}
+
+.timeline-item.visible { opacity: 1; transform: translateX(0); }
+
+.timeline-dot {
+  position: absolute;
+  right: -7px; top: 6px;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 3px solid var(--navy);
+  box-shadow: 0 0 0 2px var(--gold);
+}
+
+.timeline-period {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--gold);
+  margin-bottom: 6px;
+  direction: ltr;
+  display: inline-block;
+}
+
+.timeline-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+
+.timeline-org {
+  font-size: 13px;
+  color: var(--blue-light);
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.timeline-list {
+  list-style: none;
+  padding: 0;
+}
+
+.timeline-list li {
+  font-size: 13px;
+  color: var(--text-muted);
+  padding: 3px 18px 3px 0;
+  position: relative;
+  line-height: 1.65;
+  font-family: 'Tajawal', sans-serif;
+}
+
+.timeline-list li::before {
+  content: '◆';
+  position: absolute;
+  right: 0; top: 5px;
+  color: var(--gold);
+  font-size: 6px;
+}
+
+/* ═══════════════════════════════════════════
+   PATENTS
+═══════════════════════════════════════════ */
+.patents-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.patent-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 28px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.6s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.patent-card.visible { opacity: 1; transform: translateY(0); }
+.patent-card:hover { border-color: rgba(201,150,12,0.5); transform: translateY(-4px); }
+
+.patent-card::after {
+  content: '™';
+  position: absolute;
+  bottom: 16px; left: 20px;
+  font-size: 48px;
+  color: rgba(201,150,12,0.05);
+  font-family: Georgia, serif;
+  line-height: 1;
+  direction: ltr;
+}
+
+.patent-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--gold);
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.patent-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 10px;
+  line-height: 1.4;
+}
+
+.patent-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.7;
+  font-family: 'Tajawal', sans-serif;
+}
+
+.patent-badge {
+  display: inline-block;
+  margin-top: 14px;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 100px;
+  background: rgba(201,150,12,0.15);
+  color: var(--gold-light);
+  border: 1px solid rgba(201,150,12,0.3);
+  letter-spacing: 0.5px;
+}
+
+/* ═══════════════════════════════════════════
+   CERTIFICATIONS
+═══════════════════════════════════════════ */
+.certs-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.cert-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  padding: 16px;
+  opacity: 0;
+  transform: translateY(15px);
+  transition: all 0.4s ease;
+}
+
+.cert-card.visible { opacity: 1; transform: translateY(0); }
+.cert-card:hover { border-color: rgba(201,150,12,0.4); background: rgba(255,255,255,0.06); }
+
+.cert-name {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 4px;
+  line-height: 1.4;
+  direction: ltr;
+}
+
+.cert-issuer {
+  font-size: 10px;
+  color: var(--gold);
+  direction: ltr;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* ═══════════════════════════════════════════
+   EDUCATION
+═══════════════════════════════════════════ */
+.edu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.edu-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 24px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.6s ease;
+  border-right: 3px solid var(--gold);
+}
+
+.edu-card.visible { opacity: 1; transform: translateY(0); }
+.edu-card:hover { background: rgba(255,255,255,0.06); transform: translateY(-3px); }
+
+.edu-year {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--gold);
+  margin-bottom: 8px;
+  direction: ltr;
+  display: inline-block;
+  background: rgba(201,150,12,0.1);
+  padding: 2px 10px;
+  border-radius: 4px;
+}
+
+.edu-degree {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 4px;
+  line-height: 1.4;
+}
+
+.edu-uni {
+  font-size: 13px;
+  color: var(--blue-light);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.edu-note {
+  font-size: 11px;
+  color: var(--text-muted);
+  direction: ltr;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* ═══════════════════════════════════════════
+   MEMBERSHIPS
+═══════════════════════════════════════════ */
+.members-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.member-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  padding: 18px;
+  opacity: 0;
+  transform: translateY(15px);
+  transition: all 0.5s ease;
+}
+
+.member-card.visible { opacity: 1; transform: translateY(0); }
+.member-card:hover { border-color: rgba(201,150,12,0.4); transform: translateY(-3px); }
+
+.member-icon { font-size: 20px; margin-bottom: 8px; display: block; }
+.member-text { font-size: 12px; color: var(--text-muted); line-height: 1.5; font-family: 'Tajawal', sans-serif; }
+
+/* ═══════════════════════════════════════════
+   CONTACT / FOOTER
+═══════════════════════════════════════════ */
+.contact-section {
+  background: linear-gradient(135deg, var(--navy-2), var(--navy-3));
+  border-top: 1px solid rgba(201,150,12,0.2);
+  text-align: center;
+  padding: 80px 48px;
+}
+
+.contact-title {
+  font-family: 'Amiri', serif;
+  font-size: 36px;
+  color: var(--white);
+  margin-bottom: 14px;
+}
+
+.contact-sub {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 44px;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.contact-links {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 48px;
+}
+
+.contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 24px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  direction: ltr;
+}
+
+.contact-link:hover {
+  border-color: var(--gold);
+  color: var(--gold-light);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+}
+
+.contact-link .cl-icon { font-size: 18px; }
+
+footer {
+  background: var(--navy);
+  border-top: 1px solid rgba(255,255,255,0.05);
+  padding: 20px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  direction: ltr;
+}
+
+.footer-copy {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.footer-name {
+  font-family: 'Amiri', serif;
+  font-size: 16px;
+  color: var(--gold-light);
+}
+
+/* ═══════════════════════════════════════════
+   ANIMATIONS
+═══════════════════════════════════════════ */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════ */
+@media (max-width: 900px) {
+  nav { padding: 14px 24px; }
+  section { padding: 60px 24px; }
+  .hero { padding: 100px 24px 60px; }
+  .about-grid { grid-template-columns: 1fr; }
+  .expertise-grid { grid-template-columns: 1fr 1fr; }
+  .projects-grid { grid-template-columns: 1fr 1fr; }
+  .certs-grid { grid-template-columns: 1fr 1fr; }
+  .members-grid { grid-template-columns: 1fr 1fr; }
+  .edu-grid { grid-template-columns: 1fr; }
+  .patents-grid { grid-template-columns: 1fr; }
+  .hero-stats { flex-wrap: wrap; }
+  .stat-item { border: 1px solid rgba(201,150,12,0.2); border-radius: 8px; }
+  footer { flex-direction: column; gap: 8px; text-align: center; }
+}
+
+@media (max-width: 600px) {
+  .expertise-grid, .projects-grid, .certs-grid, .members-grid { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+  .hero-name { font-size: 36px; }
+}
+</style>
+</head>
+<body>
+
+<!-- BG -->
+<div class="bg-grid"></div>
+<div class="bg-orb bg-orb-1"></div>
+<div class="bg-orb bg-orb-2"></div>
+
+<!-- ═══ NAVIGATION ═══ -->
+<nav id="navbar">
+  <div class="nav-logo">د. زكريا أبو كبيره</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#expertise">Expertise</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#patents">Patents</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      Digital Forensics &nbsp;·&nbsp; Document Security &nbsp;·&nbsp; AI Systems
+    </div>
+    <h1 class="hero-name">د. زكريا <span>أبو كبيره</span></h1>
+    <p class="hero-title">خبير الطب الشرعي الرقمي | فاحص الأجهزة والمستندات والتوقيعات والعملات</p>
+    <p class="hero-subtitle">باحث ومطور أنظمة ذكاء اصطناعي جنائية &nbsp;·&nbsp; مبتكر &nbsp;·&nbsp; محاضر أكاديمي</p>
+
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">18+</span>
+        <span class="stat-lbl">سنة خبرة</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">300+</span>
+        <span class="stat-lbl">قاضٍ ومستشار</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">2</span>
+        <span class="stat-lbl">براءة اختراع</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">6</span>
+        <span class="stat-lbl">مشاريع تقنية</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">Q1</span>
+        <span class="stat-lbl">أبحاث منشورة</span>
+      </div>
+    </div>
+
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary">تواصل معي &#8594;</a>
+      <a href="#projects" class="btn-outline">المشاريع التقنية</a>
+      <a href="https://orcid.org/0000-0001-5952-8246" target="_blank" class="btn-outline">ORCID Profile</a>
+    </div>
+  </div>
+
+  <div class="scroll-ind">
+    <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ═══ ABOUT ═══ -->
+<section id="about">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">// ABOUT</div>
+      <h2 class="section-title">الملخص المهني</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        خبير جنائي متخصص في الطب الشرعي الرقمي والمادي بخبرة تمتد لأكثر من <strong>18 عاماً</strong> في مصلحة الطب الشرعي، وزارة العدل المصرية. أجمع بين خبرة ميدانية عميقة في فحص الأجهزة الرقمية والمحمول وكشف التزوير الجنائي، وقدرة تقنية متقدمة على تطوير أنظمة ذكاء اصطناعي جنائية متخصصة.
+        <br><br>
+        حاصل على <strong>الدكتوراه في تأمين المستندات الرقمية والمادية</strong> من جامعة القاهرة، ومبتكر لبراءتَي اختراع في أمان المستندات تشمل تقنية CGH والحبر الأمني غير المرئي. مراجع علمي معتمد لدى <strong>Springer Nature</strong> وناشر في مجلات دولية محكمة Q1/Q2.
+        <br><br>
+        يمتد تخصصي ليشمل تطوير أنظمة ذكاء اصطناعي جنائية وتدريب القيادات القضائية والمصرفية على مستوى مصر والعالم العربي.
+      </div>
+      <div class="about-cards">
+        <div class="mini-card"><span class="icon">🏛️</span><span class="label">الجهة</span><span class="value">وزارة العدل المصرية</span></div>
+        <div class="mini-card"><span class="icon">📍</span><span class="label">الموقع</span><span class="value">القاهرة، مصر</span></div>
+        <div class="mini-card"><span class="icon">🎓</span><span class="label">أعلى مؤهل</span><span class="value">دكتوراه — جامعة القاهرة 2025</span></div>
+        <div class="mini-card"><span class="icon">🏆</span><span class="label">تميز حكومي</span><span class="value">أفضل 10 موظفين — مصر 2024</span></div>
+        <div class="mini-card"><span class="icon">📚</span><span class="label">النشر</span><span class="value">Springer Nature Reviewer</span></div>
+        <div class="mini-card"><span class="icon">💡</span><span class="label">الابتكار</span><span class="value">2 براءة اختراع قيد المراجعة</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ EXPERTISE ═══ -->
+<section id="expertise">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">// EXPERTISE</div>
+      <h2 class="section-title">مجالات الخبرة</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="expertise-grid">
+      <div class="expertise-card"><span class="exp-icon">💻</span><div class="exp-title">الطب الشرعي الرقمي للأجهزة</div><div class="exp-desc">فحص الحاسب والمحمول، استخراج الأدلة الرقمية، تحليل Metadata، فحص السحابة والبريد الإلكتروني</div></div>
+      <div class="expertise-card"><span class="exp-icon">📄</span><div class="exp-title">فحص المستندات والتوقيعات</div><div class="exp-desc">كشف التزوير في المستندات الرسمية والعرفية، جوازات السفر، البطاقات، والشيكات البنكية</div></div>
+      <div class="expertise-card"><span class="exp-icon">💰</span><div class="exp-title">فحص العملات والبطاقات</div><div class="exp-desc">كشف تقليد العملات، فحص الشريط المغناطيسي للبطاقات المصرفية، وأجهزة ATM</div></div>
+      <div class="expertise-card"><span class="exp-icon">🤖</span><div class="exp-title">الذكاء الاصطناعي الجنائي</div><div class="exp-desc">تطوير أنظمة AI جنائية: RAG، Computer Vision، VLM، Explainable AI، تحليل PCA</div></div>
+      <div class="expertise-card"><span class="exp-icon">🔐</span><div class="exp-title">أمان المستندات والهولوغرام</div><div class="exp-desc">Computer Generated Hologram (CGH)، Phase-Only Hologram Generation، أمان رقمي متقدم</div></div>
+      <div class="expertise-card"><span class="exp-icon">🔬</span><div class="exp-title">التحليل الطيفي الكيميائي</div><div class="exp-desc">LIBS وغيره لتحليل الأحبار والمواد الجنائية بدقة تصل إلى 99% باستخدام Machine Learning</div></div>
+      <div class="expertise-card"><span class="exp-icon">🛡️</span><div class="exp-title">الأمن السيبراني والجرائم الرقمية</div><div class="exp-desc">تحقيقات الجرائم الإلكترونية، تتبع العملات الرقمية، OSINT، فحص الشبكات والأنظمة</div></div>
+      <div class="expertise-card"><span class="exp-icon">🎓</span><div class="exp-title">التدريب والتعليم الأكاديمي</div><div class="exp-desc">محاضر معتمد في مؤسسات قضائية ومصرفية وأكاديمية. تدريب 300+ قاضٍ ومستشار</div></div>
+      <div class="expertise-card"><span class="exp-icon">📊</span><div class="exp-title">البحث العلمي والنشر</div><div class="exp-desc">مراجع Springer Nature، نشر في Q1/Q2، Editor في Asian Journal of Forensic Sciences</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PROJECTS ═══ -->
+<section id="projects">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">// PROJECTS</div>
+      <h2 class="section-title">المشاريع التقنية البارزة</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="proj-top">
+          <span class="proj-tag">AI · FORENSICS · PROPRIETARY</span>
+          <div class="proj-name">Z.AI Engine</div>
+        </div>
+        <div class="proj-bottom">
+          <p class="proj-desc">نظام ذكاء اصطناعي جنائي متكامل ومملوك لفحص التوقيعات، مصمم للتطبيق الفعلي في القطاعَين القضائي والمصرفي بمعمارية هجينة متقدمة.</p>
+          <div class="proj-tags"><span class="ptag">AI</span><span class="ptag">Forensics</span><span class="ptag">Banking</span><span class="ptag">Judiciary</span></div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="proj-top">
+          <span class="proj-tag">FULL-STACK · FORENSIC TOOL</span>
+          <div class="proj-name">CurrencyGuard</div>
+        </div>
+        <div class="proj-bottom">
+          <p class="proj-desc">أداة رقمية متكاملة لمساعدة الفاحصين في كشف تقليد العملات، مبنية بأسلوب Vibe Coding لضمان سرعة الأداء والتطوير.</p>
+          <div class="proj-tags"><span class="ptag">Full-Stack</span><span class="ptag">Python</span><span class="ptag">React</span></div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="proj-top">
+          <span class="proj-tag">DIGITAL FORENSICS · INVESTIGATION</span>
+          <div class="proj-name">Digital Forensic Investigator</div>
+        </div>
+        <div class="proj-bottom">
+          <p class="proj-desc">برنامج جنائي رقمي للتحقيق في الجرائم الإلكترونية: تحليل Metadata للصور، تحديد أجهزة USB، وجمع معلومات الجهاز والنظام كأدلة رقمية.</p>
+          <div class="proj-tags"><span class="ptag">Metadata</span><span class="ptag">USB</span><span class="ptag">Device Info</span></div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="proj-top">
+          <span class="proj-tag">RAG · LLM · KNOWLEDGE BASE</span>
+          <div class="proj-name">Forensic RAG Chatbot</div>
+        </div>
+        <div class="proj-bottom">
+          <p class="proj-desc">Chatbot جنائي متخصص مبني على مكتبة مراجع علمية شاملة باستخدام تقنية RAG لاسترجاع المعلومات الجنائية بدقة عالية.</p>
+          <div class="proj-tags"><span class="ptag">RAG</span><span class="ptag">LLM</span><span class="ptag">Python</span></div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="proj-top">
+          <span class="proj-tag">ML · SPECTROSCOPY · 99% ACCURACY</span>
+          <div class="proj-name">Spectral Ink Analyzer</div>
+        </div>
+        <div class="proj-bottom">
+          <p class="proj-desc">برنامج تحليل بيانات أجهزة التحليل الطيفي للأحبار باستخدام Machine Learning محققاً دقة 99% في تمييز الأحبار والمواد الجنائية.</p>
+          <div class="proj-tags"><span class="ptag">ML</span><span class="ptag">LIBS</span><span class="ptag">99% Acc.</span></div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="proj-top">
+          <span class="proj-tag">SECURITY · ENCRYPTION · CGH</span>
+          <div class="proj-name">Document Encryption App</div>
+        </div>
+        <div class="proj-bottom">
+          <p class="proj-desc">تطبيق لتشفير بيانات المستندات ذات القيمة وفك تشفيرها، كتطبيق عملي لابتكارات الأمن الرقمي وحماية المستندات المهمة.</p>
+          <div class="proj-tags"><span class="ptag">Encryption</span><span class="ptag">CGH</span><span class="ptag">Security</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ EXPERIENCE ═══ -->
+<section id="experience">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">// EXPERIENCE</div>
+      <h2 class="section-title">الخبرة المهنية</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <span class="timeline-period">2007 — Present</span>
+        <div class="timeline-title">خبير مكافحة جرائم الاحتيال المادي والإلكتروني</div>
+        <div class="timeline-org">الإدارة المركزية لأبحاث التزييف والتزوير — مصلحة الطب الشرعي، وزارة العدل المصرية</div>
+        <ul class="timeline-list">
+          <li>فحص أجهزة الحاسب المضبوطة واستخراج الأدلة الرقمية في قضايا التزييف والتزوير</li>
+          <li>استخراج بيانات الـ Metadata من الصور والملفات وتحليل سجلات المستخدمين</li>
+          <li>فحص البطاقات المصرفية عبر الشريط المغناطيسي وتتبع البيانات المسروقة</li>
+          <li>فحص المستندات الرسمية والعرفية والتوقيعات وكشف التزوير فيها</li>
+          <li>تطوير أنظمة AI جنائية وأدوات فحص متخصصة (Z.AI, CurrencyGuard, وغيرها)</li>
+          <li>مصنف ضمن أفضل 10 موظفين حكوميين في مصر — مسابقة مصر للتميز الحكومي 2024</li>
+        </ul>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <span class="timeline-period">Ongoing</span>
+        <div class="timeline-title">محاضر ومدرب أكاديمي معتمد</div>
+        <div class="timeline-org">مؤسسات مصرفية، قضائية، وأكاديمية — مصر والعالم العربي</div>
+        <ul class="timeline-list">
+          <li>تدريب وتأهيل ما يقرب من 300 قاضٍ ومستشار — مبادرة "رواد العدالة الرقمية"</li>
+          <li>برامج تخصصية للبنوك المصرية والعربية في الأمن السيبراني والجرائم المالية</li>
+          <li>محاضر بالجامعات المصرية في الطب الشرعي الرقمي والذكاء الاصطناعي</li>
+          <li>مؤسس التعليم الإلكتروني في مجال أبحاث التزييف والتزوير</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PATENTS ═══ -->
+<section id="patents">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">// INNOVATIONS</div>
+      <h2 class="section-title">براءات الاختراع والابتكار</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="patents-grid">
+      <div class="patent-card">
+        <span class="patent-num">PATENT #01 · UNDER REVIEW</span>
+        <div class="patent-title">وسيلة تأمين رقمية للمستندات المطبوعة والرقمية</div>
+        <p class="patent-desc">ابتكار نظام تأمين متكامل للمستندات يعتمد على تقنية Computer Generated Hologram (CGH) لحماية المستندات في صورتها المطبوعة والرقمية معاً، مع تطبيق على الهاتف المحمول.</p>
+        <span class="patent-badge">CGH · Document Security · Mobile App</span>
+      </div>
+      <div class="patent-card">
+        <span class="patent-num">PATENT #02 · WORLD FIRST</span>
+        <div class="patent-title">حبر أمني غير مرئي ثلاثي التأمين</div>
+        <p class="patent-desc">ابتكار حبر مؤمن غير مرئي يجمع ثلاثة مستويات من التأمين في تركيبة واحدة — الأول من نوعه على مستوى العالم في مجال أمان المستندات والطب الشرعي.</p>
+        <span class="patent-badge">🌍 World First · Invisible Ink · Triple-Layer Security</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ EDUCATION ═══ -->
+<section id="education">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">// EDUCATION</div>
+      <h2 class="section-title">المؤهلات الأكاديمية</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <span class="edu-year">2025</span>
+        <div class="edu-degree">دكتوراه في تأمين المستندات الرقمية والمادية</div>
+        <div class="edu-uni">جامعة القاهرة</div>
+        <div class="edu-note">CGH · Phase-Only Hologram Generation · Document Security</div>
+      </div>
+      <div class="edu-card">
+        <span class="edu-year">2020</span>
+        <div class="edu-degree">ماجستير في كشف التزوير بالتحليل الطيفي الكيميائي</div>
+        <div class="edu-uni">جامعة القاهرة</div>
+        <div class="edu-note">Printer & Copier Identification · Questioned Documents</div>
+      </div>
+      <div class="edu-card">
+        <span class="edu-year">2004</span>
+        <div class="edu-degree">بكالوريوس العلوم الصيدلية — امتياز مع مرتبة الشرف</div>
+        <div class="edu-uni">جامعة الأزهر</div>
+        <div class="edu-note">Chemistry · Analytical Sciences · Honors</div>
+      </div>
+      <div class="edu-card">
+        <span class="edu-year">Advanced</span>
+        <div class="edu-degree">دراسات عليا في تكنولوجيا الليزر والنانو</div>
+        <div class="edu-uni">جامعة القاهرة</div>
+        <div class="edu-note">Laser Applications · Nanotechnology · Forensic Science</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CERTIFICATIONS ═══ -->
+<section id="certs">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">// CERTIFICATIONS</div>
+      <h2 class="section-title">الشهادات المهنية المعتمدة</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="certs-grid">
+      <div class="cert-card"><div class="cert-name">CCFE — Computer Forensics Examiner</div><div class="cert-issuer">IACRB / InfoSec, USA</div></div>
+      <div class="cert-card"><div class="cert-name">CMFE — Mobile Forensics Examiner</div><div class="cert-issuer">IACRB / InfoSec, USA</div></div>
+      <div class="cert-card"><div class="cert-name">Autopsy Certified Examiner</div><div class="cert-issuer">BASIS Technology, USA</div></div>
+      <div class="cert-card"><div class="cert-name">Cybercrime Investigation</div><div class="cert-issuer">UNODC — Doha 2025</div></div>
+      <div class="cert-card"><div class="cert-name">MRDTs Checking Methods</div><div class="cert-issuer">UN / IOM</div></div>
+      <div class="cert-card"><div class="cert-name">CHFI V8 · Computer Hacking</div><div class="cert-issuer">Cybrary</div></div>
+      <div class="cert-card"><div class="cert-name">Android · iOS · Win Phone Forensics</div><div class="cert-issuer">InfoSec Institute, USA</div></div>
+      <div class="cert-card"><div class="cert-name">Magnet Forensics — 6 Workshops</div><div class="cert-issuer">Cloud · Crypto · macOS · Linux</div></div>
+      <div class="cert-card"><div class="cert-name">AI Prompt Engineering & Fundamentals</div><div class="cert-issuer">Google</div></div>
+      <div class="cert-card"><div class="cert-name">Blockchain Basics & Business</div><div class="cert-issuer">Univ. of Buffalo · BTA</div></div>
+      <div class="cert-card"><div class="cert-name">OSINT · Phishing · Social Engineering</div><div class="cert-issuer">Cybrary</div></div>
+      <div class="cert-card"><div class="cert-name">TOT · ICDL</div><div class="cert-issuer">Coursera · UNESCO</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MEMBERSHIPS ═══ -->
+<section id="memberships">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">// MEMBERSHIPS</div>
+      <h2 class="section-title">العضويات والأنشطة العلمية</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="members-grid">
+      <div class="member-card"><span class="member-icon">🔬</span><div class="member-text">عضو مؤسس — نادي خبراء أبحاث التزييف والتزوير، مصلحة الطب الشرعي المصري</div></div>
+      <div class="member-card"><span class="member-icon">🌍</span><div class="member-text">عضو — الجمعية العربية لعلوم الأدلة الجنائية والطب الشرعي (جامعة نايف، السعودية)</div></div>
+      <div class="member-card"><span class="member-icon">🏛️</span><div class="member-text">عضو لجنة تأسيس المعمل الرقمي لأبحاث التزييف — UNODC / وزارة العدل</div></div>
+      <div class="member-card"><span class="member-icon">⚙️</span><div class="member-text">عضو اللجنة الفنية المشرفة على مواصفات معامل أبحاث التزييف والتزوير</div></div>
+      <div class="member-card"><span class="member-icon">🇪🇺</span><div class="member-text">عضو فريق الحصول على شهادة الجودة ISO بالتعاون مع الاتحاد الأوروبي</div></div>
+      <div class="member-card"><span class="member-icon">📖</span><div class="member-text">مراجع علمي معتمد — Springer Nature &nbsp;|&nbsp; Editor — Asian Journal of Forensic Sciences</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section class="contact-section" id="contact">
+  <div class="container">
+    <h2 class="contact-title">تواصل معي</h2>
+    <p class="contact-sub">متاح للتعاون البحثي، التدريب، الاستشارات الجنائية، وفرص العمل الدولية</p>
+    <div class="contact-links">
+      <a href="mailto:zakariapharm@gmail.com" class="contact-link">
+        <span class="cl-icon">✉️</span> zakariapharm@gmail.com
+      </a>
+      <a href="https://www.linkedin.com/in/dr-zakaria-abokabera-74971628/" target="_blank" class="contact-link">
+        <span class="cl-icon">💼</span> LinkedIn
+      </a>
+      <a href="https://github.com/Abokabera2024?tab=repositories" target="_blank" class="contact-link">
+        <span class="cl-icon">⌨️</span> GitHub
+      </a>
+      <a href="https://orcid.org/0000-0001-5952-8246" target="_blank" class="contact-link">
+        <span class="cl-icon">🔬</span> ORCID
+      </a>
+      <a href="tel:+201156990975" class="contact-link">
+        <span class="cl-icon">📱</span> +2 01156990975
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-copy">© 2025 Dr. Zakaria Abu Kabira — All rights reserved</div>
+  <div class="footer-name">د. زكريا أبو كبيره</div>
+  <div class="footer-copy">Cairo, Egypt</div>
+</footer>
+
+<!-- ═══ JAVASCRIPT ═══ -->
+<script>
+// Navbar scroll effect
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 60) navbar.classList.add('scrolled');
+  else navbar.classList.remove('scrolled');
+});
+
+// Scroll reveal
+const reveals = document.querySelectorAll(
+  '.section-tag, .section-title, .section-line, ' +
+  '.about-text, .mini-card, .expertise-card, .project-card, ' +
+  '.timeline-item, .patent-card, .edu-card, .cert-card, ' +
+  '.member-card'
+);
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => {
+        entry.target.classList.add('visible');
+      }, (entry.target.dataset.delay || 0));
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+// Stagger delays for grid items
+document.querySelectorAll('.expertise-card, .project-card, .cert-card, .member-card, .mini-card').forEach((el, i) => {
+  el.style.transitionDelay = (i % 6) * 80 + 'ms';
+});
+
+reveals.forEach(el => observer.observe(el));
+
+// Smooth counter animation for stats
+function animateCounter(el, target, suffix = '') {
+  let start = 0;
+  const duration = 1500;
+  const step = target / (duration / 16);
+  const timer = setInterval(() => {
+    start += step;
+    if (start >= target) {
+      el.textContent = target + suffix;
+      clearInterval(timer);
+    } else {
+      el.textContent = Math.floor(start) + suffix;
+    }
+  }, 16);
+}
+
+const statsObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const nums = entry.target.querySelectorAll('.stat-num');
+      nums.forEach(num => {
+        const text = num.textContent;
+        const val = parseInt(text);
+        const suffix = text.replace(val.toString(), '');
+        if (!isNaN(val)) animateCounter(num, val, suffix);
+      });
+      statsObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.5 });
+
+const statsEl = document.querySelector('.hero-stats');
+if (statsEl) statsObserver.observe(statsEl);
+</script>
+</body>
+</html>
